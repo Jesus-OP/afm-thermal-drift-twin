@@ -155,3 +155,11 @@ scripts/           numbered, reproducible experiments (write figures/ and result
 docs/              literature review, summary, video script, slides
 tests/             unit tests
 ```
+
+## Credits and development
+
+Team MicroSapiens, Microscopy Hackathon 3 (challenge 2.10, proposed by Denis Alikin). All work
+was done during the hackathon. It was developed with an AI coding assistant (Claude Code),
+directed and reviewed by the team. No external datasets, pretrained models or third-party code
+were used beyond the open-source Python packages listed in `requirements.txt`; the literature
+that informed the model is cited in [`docs/literature.md`](docs/literature.md).
