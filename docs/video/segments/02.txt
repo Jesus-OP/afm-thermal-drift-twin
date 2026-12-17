@@ -1,1 +1,0 @@
-A synthetic instrument stands in for the real one: five thermal nodes, a heater that can saturate, four noisy holder sensors, and three-axis drift from expansion, bending, clamp hysteresis and creep.

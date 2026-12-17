@@ -36,7 +36,7 @@ dist/
 # Run logs
 results/*_log.txt
 
-# generated video/audio (large)
-docs/video/*.mp4
-docs/video/*.mp3
-docs/video/audio/
+# video build (large / scratch)
+audio/
+video/
+scratch/

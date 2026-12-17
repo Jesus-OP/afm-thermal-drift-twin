@@ -1,1 +1,0 @@
-The twin is simple: three thermal modes plus linear creep, all in physical units. We calibrate it on one heating programme, with time-stamped particle tracking that turns every particle the tip crosses into a precise drift measurement.

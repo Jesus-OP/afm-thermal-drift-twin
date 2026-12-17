@@ -101,10 +101,10 @@ is in [`results/key_numbers.md`](results/key_numbers.md).
 
 Literature review: [`docs/literature.md`](docs/literature.md) (about 60 references with links).
 Two-page summary: [`docs/summary.pdf`](docs/summary.pdf). Slides:
-[`docs/slides/slides.pdf`](docs/slides/slides.pdf). Video: script and timing in
-[`docs/video_script.md`](docs/video_script.md); narration text, Full-HD slides
-([`docs/video/video_slides.pdf`](docs/video/video_slides.pdf)) and an ffmpeg assembly script
-in [`docs/video/`](docs/video/).
+[`docs/slides/slides.pdf`](docs/slides/slides.pdf) (full deck). Presentation video (≤ 2:20): slides [`docs/slides.md`](docs/slides.md) →
+[`docs/slides.pdf`](docs/slides.pdf), narration [`docs/narration.md`](docs/narration.md) →
+[`docs/elevenlabs/full_plain.txt`](docs/elevenlabs/full_plain.txt), built with a small
+slides + voice-over kit (ElevenLabs audio, Whisper alignment, ffmpeg).
 
 ## Data
 
@@ -134,7 +134,6 @@ Each script can also be run on its own:
 | `scripts/05_inverse_design.py` | Twin-designed heating programmes (overshoot), checked on the ground truth | ~1 min |
 | `scripts/06_prospective_scan.py` | Live scan correction: the scanner follows the twin's estimate | ~1 min |
 | `scripts/07_key_numbers.py`, `08_summary_figure.py` | Collect the headline numbers and draw the overview figure | seconds |
-| `scripts/09_video_slides.py`, `10_make_video.py` | Video slides; assemble slides + voice-over into an MP4 (ffmpeg) | seconds |
 
 The LLM agent needs Anthropic API credentials: run `ant auth login`, or set `ANTHROPIC_API_KEY`.
 

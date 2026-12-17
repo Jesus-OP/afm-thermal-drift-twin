@@ -1,1 +1,0 @@
-We report what failed too, such as overconfident Bayesian bands and a Kalman filter that inherits biased registration. Everything is open and reproducible with one command.
