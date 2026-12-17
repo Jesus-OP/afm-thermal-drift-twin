@@ -1,0 +1,17 @@
+When you heat the sample stage of an atomic force microscope, the image bends. Each part warms at its own pace, so the tip keeps drifting long after the stage reaches temperature. We built a digital twin of that drift.
+<break time="1.0s" />
+A synthetic instrument stands in for the real one: five thermal nodes, a heater that can saturate, four noisy holder sensors, and three-axis drift from expansion, bending, clamp hysteresis and creep.
+<break time="1.0s" />
+The twin is simple: three thermal modes plus linear creep, all in physical units. We calibrate it on one heating programme, with time-stamped particle tracking that turns every particle the tip crosses into a precise drift measurement.
+<break time="1.0s" />
+On three unseen programmes, including a fast ramp that saturates the heater, it predicts drifts of up to one and a half micrometres within two to six nanometres.
+<break time="1.0s" />
+So we can correct every pixel from live sensor readings. During a fast ramp, classical correction leaves sixteen nanometres of distortion; the twin leaves two. We can even steer the scanner live, locking the image on its region.
+<break time="1.0s" />
+Because the heating programme is known, the twin also forecasts the drift twenty minutes ahead within about twelve nanometres. Persistence and extrapolation miss by hundreds.
+<break time="1.0s" />
+A Claude agent uses that forecast to decide when to scan and when to wait. On held-out episodes it scored two point seven, against two point five for the best rule and three point one five for an oracle. Its transcripts also exposed a bug in our forecast, now fixed and reported.
+<break time="1.0s" />
+The twin can also design the experiment: a brief overshoot in the heating programme settles the drift in seven minutes instead of fifteen.
+<break time="1.0s" />
+We report what failed too, such as overconfident Bayesian bands and a Kalman filter that inherits biased registration. Everything is open and reproducible with one command.

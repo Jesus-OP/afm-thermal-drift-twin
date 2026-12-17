@@ -7,29 +7,29 @@
 
 | parameter | median | 90% CI |
 |---|---|---|
-| tau_1 (s) | 10.7 | 10.2–11.2 |
-| tau_2 (s) | 316.6 | 305.0–327.9 |
-| tau_3 (s) | 7234.9 | 6256.0–8449.4 |
-| A_x1 (nm/K) | 12.27 | 12.23–12.32 |
+| tau_1 (s) | 10.7 | 10.2–11.1 |
+| tau_2 (s) | 315.8 | 304.1–327.0 |
+| tau_3 (s) | 7187.9 | 6235.4–8348.5 |
+| A_x1 (nm/K) | 12.28 | 12.23–12.33 |
 | A_x2 (nm/K) | -1.98 | -2.02–-1.94 |
-| A_x3 (nm/K) | -7.58 | -8.79–-6.63 |
+| A_x3 (nm/K) | -7.53 | -8.69–-6.62 |
 | v_x (nm/min) | 0.66 | |
-| A_y1 (nm/K) | -0.74 | -0.77–-0.71 |
+| A_y1 (nm/K) | -0.74 | -0.77–-0.72 |
 | A_y2 (nm/K) | 1.26 | 1.24–1.28 |
-| A_y3 (nm/K) | 5.86 | 5.12–6.80 |
+| A_y3 (nm/K) | 5.82 | 5.10–6.71 |
 | v_y (nm/min) | -0.49 | |
-| A_z1 (nm/K) | 32.24 | 32.10–32.38 |
+| A_z1 (nm/K) | 32.24 | 32.10–32.37 |
 | A_z2 (nm/K) | 2.20 | 2.02–2.38 |
-| A_z3 (nm/K) | -12.40 | -14.54–-10.75 |
-| v_z (nm/min) | 0.93 | |
+| A_z3 (nm/K) | -12.32 | -14.34–-10.69 |
+| v_z (nm/min) | 0.92 | |
 
 ## Validation on held-out programmes (true drift vs twin, RMSE nm X/Y/Z)
 
 | programme | twin (sensor, markers calib.) | twin (sensor, classical calib.) | twin (setpoint only) | 90% coverage param. | 90% coverage block-bootstrap+σ |
 |---|---|---|---|---|---|
-| B | 5.6/1.9/5.0 | 5.4/3.8/3.5 | 9.4/3.7/24.2 | 0.10/0.10/0.12 | 0.73/0.99/0.98 |
-| C | 2.6/2.6/3.6 | 6.2/3.2/4.2 | 10.5/3.8/27.2 | 0.16/0.10/0.41 | 0.95/0.87/0.93 |
-| D | 4.0/2.6/6.3 | 8.8/3.6/8.2 | 12.2/2.7/30.4 | 0.07/0.09/0.21 | 0.92/0.93/0.89 |
+| B | 5.6/1.9/5.0 | 5.4/3.8/3.5 | 9.3/3.7/24.2 | 0.10/0.10/0.12 | 0.73/0.99/0.98 |
+| C | 2.6/2.6/3.6 | 6.2/3.2/4.2 | 10.5/3.8/27.2 | 0.16/0.10/0.43 | 0.95/0.87/0.93 |
+| D | 4.0/2.6/6.2 | 8.8/3.6/8.2 | 12.2/2.6/30.3 | 0.08/0.10/0.22 | 0.92/0.93/0.89 |
 
 Sensor placement (3-mode model, mean held-out RMSE X/Y/Z nm):
 
@@ -44,14 +44,14 @@ Sensor placement (3-mode model, mean held-out RMSE X/Y/Z nm):
 
 | prog / phase | within-frame lateral distortion (nm): none / classical / twin / twin+markers | absolute lateral error (nm): classical / twin / twin+KF / twin+markers | image RMSE (nm): none / classical / twin / twin+markers |
 |---|---|---|---|
-| B heating | 8.4 / 0.8 / 0.5 / 0.5 | 4.5 / 4.5 / 4.1 / 1.1 | 25.9 / 1.6 / 0.77 / 0.68 |
-| B hold | 0.8 / 0.5 / 0.5 / 0.5 | 6.0 / 8.1 / 5.7 / 1.8 | 0.8 / 1.0 / 0.81 / 0.52 |
+| B heating | 8.4 / 0.8 / 0.5 / 0.5 | 4.5 / 4.5 / 4.1 / 1.0 | 25.9 / 1.6 / 0.77 / 0.68 |
+| B hold | 0.8 / 0.5 / 0.5 / 0.5 | 6.0 / 8.1 / 5.7 / 1.8 | 0.8 / 1.0 / 0.80 / 0.52 |
 | B all | 2.8 / 0.6 / 0.5 / 0.5 | 4.3 / 5.0 / 4.6 / 2.1 | 7.6 / 1.0 / 0.70 / 0.58 |
-| C heating | 20.8 / 2.6 / 0.8 / 0.8 | 9.2 / 3.1 / 6.8 / 2.6 | 61.3 / 5.7 / 1.28 / 1.27 |
+| C heating | 20.8 / 2.6 / 0.8 / 0.8 | 9.2 / 3.1 / 6.8 / 2.6 | 61.3 / 5.7 / 1.28 / 1.28 |
 | C hold | 1.9 / 0.9 / 0.7 / 0.7 | 7.6 / 3.1 / 7.7 / 3.1 | 3.5 / 1.9 / 0.93 / 0.93 |
 | C all | 5.8 / 1.1 / 0.7 / 0.7 | 6.8 / 3.3 / 6.7 / 3.5 | 16.1 / 2.3 / 0.91 / 0.92 |
-| D heating | 48.3 / 16.4 / 2.0 / 2.0 | 62.9 / 9.1 / 21.6 / 3.5 | 134.7 / 25.8 / 6.35 / 6.31 |
-| D hold | 3.8 / 3.7 / 0.8 / 0.8 | 61.9 / 3.9 / 66.5 / 1.8 | 6.6 / 8.3 / 1.57 / 1.51 |
+| D heating | 48.3 / 16.4 / 2.0 / 2.0 | 62.9 / 9.1 / 21.5 / 3.5 | 134.7 / 25.8 / 6.36 / 6.32 |
+| D hold | 3.8 / 3.7 / 0.8 / 0.8 | 61.9 / 3.8 / 66.5 / 1.8 | 6.6 / 8.3 / 1.56 / 1.51 |
 | D all | 7.4 / 2.4 / 0.7 / 0.7 | 51.0 / 3.9 / 49.0 / 3.0 | 20.1 / 5.8 / 1.25 / 1.23 |
 
 ## Forecast of drift change (RMSE nm X/Y/Z, mean over B, C, D)
@@ -61,7 +61,7 @@ Sensor placement (3-mode model, mean held-out RMSE X/Y/Z nm):
 | 2 min | 34.2/3.7/103.0 | 31.2/3.2/86.6 | 3.8/0.9/7.5 | 5.6/1.0/12.9 |
 | 5 min | 91.0/8.1/269.0 | 97.6/8.2/275.6 | 9.6/1.6/28.1 | 8.3/1.4/20.0 |
 | 10 min | 138.0/14.2/430.7 | 186.1/16.7/556.8 | 11.8/1.9/37.5 | 9.5/2.0/27.9 |
-| 20 min | 194.5/23.5/620.7 | 370.3/34.6/1156.3 | 13.2/2.7/41.1 | 11.5/2.8/35.8 |
+| 20 min | 194.5/23.5/620.7 | 370.3/34.6/1156.3 | 13.2/2.6/41.0 | 11.5/2.8/35.9 |
 
 ## Inverse design of the heating programme (time to quiet, min after ramp start)
 - best plain ramp (truth): 32 K/min -> 9.3 ± 0.5 min (twin predicted 10.2)
@@ -69,8 +69,8 @@ Sensor placement (3-mode model, mean held-out RMSE X/Y/Z nm):
 - best overshoot among twin's top 8 (truth): 32 K/min, +12 K for 4 min -> 7.2 min
 
 ## Prospective scan correction (programme D)
-- mean lateral offset of the probed region: none 123.7 nm -> prospective 3.9 nm (max 500 -> 12.8 nm)
-- mean within-frame distortion: none 7.4 nm -> prospective 0.73 nm
+- mean lateral offset of the probed region: none 123.7 nm -> prospective 3.9 nm (max 500 -> 12.7 nm)
+- mean within-frame distortion: none 7.4 nm -> prospective 0.72 nm
 
 ## Scan-or-wait (score = sharp − 0.25·wasted − 0.05·min)
 - rules tuned on A: {'immediate': None, 'fixed_wait': 16, 'twin_median': 5, 'twin_p90': 4, 'twin_mpc_cal': 4.2}

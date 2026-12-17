@@ -1,0 +1,1 @@
+A Claude agent uses that forecast to decide when to scan and when to wait. On held-out episodes it scored two point seven, against two point five for the best rule and three point one five for an oracle. Its transcripts also exposed a bug in our forecast, now fixed and reported.

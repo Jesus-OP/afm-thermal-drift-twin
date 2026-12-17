@@ -1,13 +1,50 @@
-# Video script (2 minutes)
+# Video (narrated with ElevenLabs, ≤ 2:20)
 
-Target: about 290 spoken words. The figure references point to files in `figures/`.
+Files in `docs/video/`:
 
-| time | on screen | voice-over |
-|---|---|---|
-| 0:00–0:12 | Title slide, then `fig03_reference_vs_distorted_A.png` | "When you heat an AFM sample stage, the image bends. Each part of the microscope warms at its own pace, so the tip keeps drifting even after the stage reaches its plateau. We built a digital twin of that drift." |
-| 0:12–0:32 | `fig01_twin_states_sensors_drift_A.png` | "First, a synthetic instrument. It has five thermal nodes (stage, holder, scanner, frame and cantilever head), a PI-controlled heater that can saturate, four noisy holder sensors, and X/Y/Z drift from expansion, bending, clamp hysteresis and creep. It stands in for the real microscope, and its hidden states are never shown to the model we fit." |
-| 0:32–0:52 | `fig08_validation_heldout.png` | "Then the twin itself: three exponential thermal modes plus a linear creep term. Every parameter is interpretable, in seconds or nanometres per kelvin. We calibrate it on one heating programme only. The trick is time-stamped particle tracking, which turns every particle crossing into a precise observation of the drift. On three held-out programmes, including a repeated cycle and a fast ramp that saturates the heater, it predicts drifts of hundreds of nanometres to 1.5 micrometres with 2 to 6 nanometre error." |
-| 0:52–1:12 | `fig12_correction_example_D_heating.png`, then `fig17_prospective_scan.png` | "That lets us correct images pixel by pixel, in real time, from sensor readings. During a 10 K per minute ramp, classical linear correction leaves 16 nanometres of distortion and the twin leaves 2. We can also steer the scanner live, so the image stays locked on the same region." |
-| 1:12–1:27 | `fig14_forecast_horizons.png` | "Because the heating programme is known in advance, the twin forecasts drift twenty minutes ahead with about 12 nanometres error. Persistence and linear extrapolation miss by hundreds." |
-| 1:27–1:47 | `fig15_agent_vs_rules.png` | "We gave that forecast to a Claude agent that decides when to scan and when to wait, and compared it with simple rules and with a planner that uses the same twin. On held-out episodes Claude scored 2.7 against 2.5 for the best rule and 3.15 for an oracle that knows the true drift. Its transcripts also showed us a bug in our own forecast, which we fixed and report." |
-| 1:47–2:00 | Negative results slide, then repository URL | "We also report what failed: overconfident Bayesian bands, a Kalman filter that inherits biased registration, and model selection that picks degenerate fits. Everything is reproducible with one command." |
+| file | what |
+|---|---|
+| `narration_elevenlabs.txt` | the whole voice-over in one piece, with `<break time="1.0s" />` between slides |
+| `segments/01.txt … 09.txt` | the same text split per slide (one audio file per slide) |
+| `slides/slide_01.png … 09.png`, `video_slides.pdf` | Full-HD slides for the video (`python scripts/09_video_slides.py`) |
+| `../../scripts/10_make_video.py` | builds the MP4 from the slides and the audio (needs ffmpeg) |
+
+**Length.** 300 words. At a typical ElevenLabs pace (about 150 words/min) this is about
+2:00 of speech, plus 8 × 1 s pauses and 2 s of lead-in and tail: about **2:10**. A slower
+voice (≈ 140 words/min) gives about 2:20. If the result is longer than 2:20, raise the
+voice speed slightly (1.05–1.1). The script prints the total and warns above 2:20. Numbers
+are written out in words so that the voice reads them correctly.
+
+**Option A, one file per slide (most robust).** Generate `01.mp3 … 09.mp3` from
+`segments/01.txt … 09.txt` with the same voice and settings. Put them in one folder and run
+
+    python scripts/10_make_video.py --segments-dir path/to/folder
+
+The script inserts exactly 1 s of silence between slides.
+
+**Option B, one file.** Paste `narration_elevenlabs.txt` into ElevenLabs and save the MP3.
+The `<break time="1.0s" />` tags work with the Multilingual v2 / Turbo / Flash models.
+Eleven v3 ignores them; use option A with v3. Then run
+
+    python scripts/10_make_video.py --audio narration.mp3
+
+The script changes slide at the 8 longest pauses in the audio.
+
+Output: `docs/video/afm_thermal_drift_twin.mp4` (1920×1080, H.264/AAC). The script prints
+when each slide starts and ends.
+
+## Narration and timing (estimated at 150 words/min)
+
+| slide | starts | on screen | voice-over |
+|---|---|---|---|
+| 1 | 0:00.5 | Title + `fig03` (how drift distorts a scan) | When you heat the sample stage of an atomic force microscope, the image bends. Each part warms at its own pace, so the tip keeps drifting long after the stage reaches temperature. We built a digital twin of that drift. |
+| 2 | 0:17.5 | `fig01`: synthetic instrument | A synthetic instrument stands in for the real one: five thermal nodes, a heater that can saturate, four noisy holder sensors, and three-axis drift from expansion, bending, clamp hysteresis and creep. |
+| 3 | 0:30.9 | Twin equation + `fig10` (posterior time constants) | The twin is simple: three thermal modes plus linear creep, all in physical units. We calibrate it on one heating programme, with time-stamped particle tracking that turns every particle the tip crosses into a precise drift measurement. |
+| 4 | 0:46.7 | `fig08`: held-out validation | On three unseen programmes, including a fast ramp that saturates the heater, it predicts drifts of up to one and a half micrometres within two to six nanometres. |
+| 5 | 0:58.9 | `fig12` (D ramp) + `fig17` (live steering) | So we can correct every pixel from live sensor readings. During a fast ramp, classical correction leaves sixteen nanometres of distortion; the twin leaves two. We can even steer the scanner live, locking the image on its region. |
+| 6 | 1:15.1 | `fig14`: forecast vs horizon | Because the heating programme is known, the twin also forecasts the drift twenty minutes ahead within about twelve nanometres. Persistence and extrapolation miss by hundreds. |
+| 7 | 1:26.1 | `fig15`: agent vs rules | A Claude agent uses that forecast to decide when to scan and when to wait. On held-out episodes it scored two point seven, against two point five for the best rule and three point one five for an oracle. Its transcripts also exposed a bug in our forecast, now fixed and reported. |
+| 8 | 1:47.9 | `fig16`: inverse design | The twin can also design the experiment: a brief overshoot in the heating programme settles the drift in seven minutes instead of fifteen. |
+| 9 | 1:58.1 | What failed + how to reproduce | We report what failed too, such as overconfident Bayesian bands and a Kalman filter that inherits biased registration. Everything is open and reproducible with one command. |
+
+Estimated total: 2:10.0.

@@ -643,7 +643,7 @@
    "rate": 8,
    "delta": 12,
    "t_o": 0,
-   "twin_quiet_min": 11.5
+   "twin_quiet_min": 11.25
   },
   {
    "rate": 8,
@@ -688,7 +688,7 @@
    "rate": 16,
    "delta": 2,
    "t_o": 0,
-   "twin_quiet_min": 11.0
+   "twin_quiet_min": 10.75
   },
   {
    "rate": 16,
@@ -1003,7 +1003,7 @@
    "rate": 32,
    "delta": 6,
    "t_o": 4,
-   "twin_quiet_min": 9.25,
+   "twin_quiet_min": 9.0,
    "truth_quiet_min": 8.75,
    "truth_quiet_sd": 0.7071067811865476,
    "heater_saturated": true
@@ -1069,7 +1069,7 @@
    "rate": 32,
    "delta": 10,
    "t_o": 0,
-   "twin_quiet_min": 10.25
+   "twin_quiet_min": 10.0
   },
   {
    "rate": 32,
@@ -1225,20 +1225,20 @@
   },
   {
    "rate": 32,
+   "delta": 6,
+   "t_o": 4,
+   "twin_quiet_min": 9.0,
+   "truth_quiet_min": 8.75,
+   "truth_quiet_sd": 0.7071067811865476,
+   "heater_saturated": true
+  },
+  {
+   "rate": 32,
    "delta": 12,
    "t_o": 2,
    "twin_quiet_min": 9.0,
    "truth_quiet_min": 9.75,
    "truth_quiet_sd": 0.3535533905932738,
-   "heater_saturated": true
-  },
-  {
-   "rate": 32,
-   "delta": 6,
-   "t_o": 4,
-   "twin_quiet_min": 9.25,
-   "truth_quiet_min": 8.75,
-   "truth_quiet_sd": 0.7071067811865476,
    "heater_saturated": true
   },
   {

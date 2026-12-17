@@ -1,0 +1,1 @@
+So we can correct every pixel from live sensor readings. During a fast ramp, classical correction leaves sixteen nanometres of distortion; the twin leaves two. We can even steer the scanner live, locking the image on its region.

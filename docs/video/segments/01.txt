@@ -1,0 +1,1 @@
+When you heat the sample stage of an atomic force microscope, the image bends. Each part warms at its own pace, so the tip keeps drifting long after the stage reaches temperature. We built a digital twin of that drift.

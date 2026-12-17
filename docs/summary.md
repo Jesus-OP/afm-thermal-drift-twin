@@ -36,7 +36,7 @@ interpretable. Assumptions and parameter values are in `docs/model.md`.
   drift at the exact instant the tip crossed it: 1173 observations, 0.64 nm RMS.
 - Fitting is variable-projection least squares, then **emcee** with the linear coefficients
   marginalised analytically.
-- Posterior: $\tau$ = 10.7 [10.2–11.2] s, 316 [305–327] s and 7.2 [6.2–8.4]·10³ s, which
+- Posterior: $\tau$ = 10.7 [10.2–11.1] s, 316 [304–327] s and 7.2 [6.2–8.3]·10³ s, which
   recovers the fast holder, intermediate head/scanner and slow frame physics.
 - Model order is chosen by BIC **restricted to identifiable models**: unrestricted BIC picks
   degenerate fits.
@@ -49,9 +49,9 @@ interpretable. Assumptions and parameter values are in `docs/model.md`.
 
 | RMSE vs true drift (nm, X/Y/Z) | B | C | D |
 |---|---|---|---|
-| twin, sensor-driven (markers calibration) | 5.6/1.9/5.0 | 2.6/2.6/3.6 | 4.0/2.6/6.3 |
+| twin, sensor-driven (markers calibration) | 5.6/1.9/5.0 | 2.6/2.6/3.6 | 4.0/2.6/6.2 |
 | same twin, classical-registration calibration | 5.4/3.8/3.5 | 6.2/3.2/4.2 | 8.8/3.6/8.2 |
-| twin driven by the programme only | 9.4/3.7/24.2 | 10.5/3.8/27.2 | 12.2/2.7/30.4 |
+| twin driven by the programme only | 9.3/3.7/24.2 | 10.5/3.8/27.2 | 12.2/2.6/30.3 |
 
 The drifts themselves span hundreds of nm (X) to 1.5 µm (Z). With oracle observations the
 same structure reaches 2–4 nm, so the remaining error comes from the observations, not the

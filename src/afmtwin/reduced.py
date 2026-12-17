@@ -223,6 +223,7 @@ def fit_mcmc(t, u, lsq: Fit, n_walkers=24, n_steps=1500, burn=500, thin=5, seed=
     p0 = th0 + 1e-3 * rng.standard_normal((n_walkers, ndim))
     p0[:, :M] = np.sort(p0[:, :M], axis=1)
     sampler = emcee.EnsembleSampler(n_walkers, ndim, logp)
+    sampler.random_state = np.random.RandomState(seed).get_state()   # emcee copies the global state otherwise
     sampler.run_mcmc(p0, n_steps, progress=progress)
     chain = sampler.get_chain(discard=burn, thin=thin, flat=True)
     lp = sampler.get_log_prob(discard=burn, thin=thin, flat=True)

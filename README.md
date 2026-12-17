@@ -36,8 +36,8 @@ is in [`results/key_numbers.md`](results/key_numbers.md).
 | what | result |
 |---|---|
 | Calibration observations | Time-stamped particle tracking: 1173 point observations, 0.64 nm RMS. Classical frame registration accumulates 5–60 nm of error. |
-| Identified thermal modes (posterior median and 90% CI) | τ = 10.7 [10.2–11.2] s, 316 [305–327] s, 7.2 [6.2–8.4]·10³ s |
-| Held-out drift prediction, RMSE X/Y/Z | B 5.6/1.9/5.0 nm, C 2.6/2.6/3.6 nm, D 4.0/2.6/6.3 nm. The drift itself spans 300–1500 nm. |
+| Identified thermal modes (posterior median and 90% CI) | τ = 10.7 [10.2–11.1] s, 316 [304–327] s, 7.2 [6.2–8.3]·10³ s |
+| Held-out drift prediction, RMSE X/Y/Z | B 5.6/1.9/5.0 nm, C 2.6/2.6/3.6 nm, D 4.0/2.6/6.2 nm. The drift itself spans 300–1500 nm. |
 | Uncertainty, 90% band coverage | Parametric MCMC: about 10% (**overconfident**). Block bootstrap + σ: 73–99% (mostly 87–98%). |
 | In-frame distortion during D's 10 K/min ramp | none 48 nm, classical 16 nm, **twin 2.0 nm** |
 | Absolute position error over all frames of D | classical 51 nm, twin 3.9 nm, **twin + marker assimilation 3.0 nm** |
@@ -101,8 +101,10 @@ is in [`results/key_numbers.md`](results/key_numbers.md).
 
 Literature review: [`docs/literature.md`](docs/literature.md) (about 60 references with links).
 Two-page summary: [`docs/summary.pdf`](docs/summary.pdf). Slides:
-[`docs/slides/slides.pdf`](docs/slides/slides.pdf). Video script:
-[`docs/video_script.md`](docs/video_script.md).
+[`docs/slides/slides.pdf`](docs/slides/slides.pdf). Video: script and timing in
+[`docs/video_script.md`](docs/video_script.md); narration text, Full-HD slides
+([`docs/video/video_slides.pdf`](docs/video/video_slides.pdf)) and an ffmpeg assembly script
+in [`docs/video/`](docs/video/).
 
 ## Data
 
@@ -132,6 +134,7 @@ Each script can also be run on its own:
 | `scripts/05_inverse_design.py` | Twin-designed heating programmes (overshoot), checked on the ground truth | ~1 min |
 | `scripts/06_prospective_scan.py` | Live scan correction: the scanner follows the twin's estimate | ~1 min |
 | `scripts/07_key_numbers.py`, `08_summary_figure.py` | Collect the headline numbers and draw the overview figure | seconds |
+| `scripts/09_video_slides.py`, `10_make_video.py` | Video slides; assemble slides + voice-over into an MP4 (ffmpeg) | seconds |
 
 The LLM agent needs Anthropic API credentials: run `ant auth login`, or set `ANTHROPIC_API_KEY`.
 
