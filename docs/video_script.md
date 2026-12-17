@@ -1,10 +1,12 @@
 # Video script
 
-The presentation video (at most 2:20) is built from two files:
+The presentation video (2:09) has 8 slides and one narration section per slide:
 
-* [`slides.md`](slides.md): 8 slides, rendered to [`slides.pdf`](slides.pdf) and `slides/slide_NN.png`;
-* [`narration.md`](narration.md): one spoken section per slide (301 words, about 2:09 at 150 words/min).
+* slides: [`slides/deck.pptx`](slides/deck.pptx) ([PDF](slides/deck.pdf), PNG exports in `slides/png/`),
+  built with `node scripts/deck/build_deck.js` (needs `npm install pptxgenjs` in `scripts/deck/`);
+  the large AFM panels come from `python scripts/deck/make_hero.py`. [`slides.md`](slides.md) is the
+  plain-text outline of the same slides;
+* narration: [`narration.md`](narration.md) (301 words, about 2:09 at 150 words/min), exported as plain
+  text to [`elevenlabs/full_plain.txt`](elevenlabs/full_plain.txt) for the AI voice-over.
 
-The narration is exported as plain text to [`elevenlabs/full_plain.txt`](elevenlabs/full_plain.txt)
-for the AI voice-over. The audio is aligned to the slides with Whisper, and the slides are cut
-with a 1 s pause between them.
+The audio is aligned to the slides with Whisper, and the slides change in a 1 s pause between sections.

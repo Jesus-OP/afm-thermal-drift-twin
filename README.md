@@ -101,10 +101,11 @@ is in [`results/key_numbers.md`](results/key_numbers.md).
 
 Literature review: [`docs/literature.md`](docs/literature.md) (about 60 references with links).
 Two-page summary: [`docs/summary.pdf`](docs/summary.pdf). Slides:
-[`docs/slides/slides.pdf`](docs/slides/slides.pdf) (full deck). Presentation video (≤ 2:20): slides [`docs/slides.md`](docs/slides.md) →
-[`docs/slides.pdf`](docs/slides.pdf), narration [`docs/narration.md`](docs/narration.md) →
-[`docs/elevenlabs/full_plain.txt`](docs/elevenlabs/full_plain.txt), built with a small
-slides + voice-over kit (ElevenLabs audio, Whisper alignment, ffmpeg).
+[`docs/slides/slides.pdf`](docs/slides/slides.pdf) (full deck). Presentation video (≤ 2:20): designed deck [`docs/slides/deck.pptx`](docs/slides/deck.pptx)
+([PDF](docs/slides/deck.pdf), built by [`scripts/deck/build_deck.js`](scripts/deck/build_deck.js) with
+hero panels from [`scripts/deck/make_hero.py`](scripts/deck/make_hero.py)); narration
+[`docs/narration.md`](docs/narration.md) → [`docs/elevenlabs/full_plain.txt`](docs/elevenlabs/full_plain.txt);
+assembled with a small slides + voice-over kit (ElevenLabs audio, Whisper alignment, ffmpeg).
 
 ## Data
 

@@ -40,3 +40,4 @@ results/*_log.txt
 audio/
 video/
 scratch/
+scripts/deck/node_modules/
