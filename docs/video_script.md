@@ -1,0 +1,13 @@
+# Video script (2 minutes)
+
+Target: about 290 spoken words. The figure references point to files in `figures/`.
+
+| time | on screen | voice-over |
+|---|---|---|
+| 0:00–0:12 | Title slide, then `fig03_reference_vs_distorted_A.png` | "When you heat an AFM sample stage, the image bends. Each part of the microscope warms at its own pace, so the tip keeps drifting even after the stage reaches its plateau. We built a digital twin of that drift." |
+| 0:12–0:32 | `fig01_twin_states_sensors_drift_A.png` | "First, a synthetic instrument. It has five thermal nodes (stage, holder, scanner, frame and cantilever head), a PI-controlled heater that can saturate, four noisy holder sensors, and X/Y/Z drift from expansion, bending, clamp hysteresis and creep. It stands in for the real microscope, and its hidden states are never shown to the model we fit." |
+| 0:32–0:52 | `fig08_validation_heldout.png` | "Then the twin itself: three exponential thermal modes plus a linear creep term. Every parameter is interpretable, in seconds or nanometres per kelvin. We calibrate it on one heating programme only. The trick is time-stamped particle tracking, which turns every particle crossing into a precise observation of the drift. On three held-out programmes, including a repeated cycle and a fast ramp that saturates the heater, it predicts drifts of hundreds of nanometres to 1.5 micrometres with 2 to 6 nanometre error." |
+| 0:52–1:12 | `fig12_correction_example_D_heating.png`, then `fig17_prospective_scan.png` | "That lets us correct images pixel by pixel, in real time, from sensor readings. During a 10 K per minute ramp, classical linear correction leaves 16 nanometres of distortion and the twin leaves 2. We can also steer the scanner live, so the image stays locked on the same region." |
+| 1:12–1:27 | `fig14_forecast_horizons.png` | "Because the heating programme is known in advance, the twin forecasts drift twenty minutes ahead with about 12 nanometres error. Persistence and linear extrapolation miss by hundreds." |
+| 1:27–1:47 | `fig15_agent_vs_rules.png` | "We gave that forecast to a Claude agent that decides when to scan and when to wait, and compared it with simple rules and with a planner that uses the same twin. On held-out episodes Claude scored 2.7 against 2.5 for the best rule and 3.15 for an oracle that knows the true drift. Its transcripts also showed us a bug in our own forecast, which we fixed and report." |
+| 1:47–2:00 | Negative results slide, then repository URL | "We also report what failed: overconfident Bayesian bands, a Kalman filter that inherits biased registration, and model selection that picks degenerate fits. Everything is reproducible with one command." |
